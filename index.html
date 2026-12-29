@@ -1,0 +1,544 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#122C4F">
+  <title>Rôtisserie du dimanche – Grand Jean Lille | Poulet rôti à emporter</title>
+  <meta name="description" content="Poulet fermier Label Rouge rôti à la broche, le dimanche chez Grand Jean, 10 rue du Pont Neuf à Lille. Commande en ligne, retrait à l'heure choisie, sans faire la queue.">
+  <script>document.documentElement.classList.add("js");</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Krona+One&family=Sofia+Sans+Condensed:wght@300;400;600;700&family=Sofia+Sans+Extra+Condensed:wght@300;600;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="page" id="page">
+  <svg id="ligne" class="vitrine" aria-hidden="true"><path id="ligne-path" d=""/></svg>
+
+  <nav class="nav" id="nav">
+    <div class="conteneur">
+      <a href="#" id="nav-logo" aria-label="Grand Jean, retour à la carte"><span class="typo"></span></a>
+      <div class="nav-liens">
+        <a href="#origine" class="cache-mobile" data-vitrine>Notre poulet</a>
+        <a href="#carte" class="cache-mobile" data-vitrine>La carte</a>
+        <a href="#carte" class="pill" data-vitrine>Commander</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ================= VITRINE (la page d'accueil = la carte) ================= -->
+  <section class="ouverture vitrine" id="ouverture">
+    <div class="film" aria-hidden="true">
+      <video id="film" src="img/video/grand-jean-poulet.mp4" muted loop playsinline autoplay preload="auto"></video>
+    </div>
+    <div class="conteneur contenu">
+      <div class="hero-logo"><span class="typo" role="img" aria-label="Grand Jean"></span></div>
+      <div class="titres rv" style="--i:4"><span class="script">Chaque dimanche</span><h1 class="titre">Rôtisserie<br>du dimanche</h1></div>
+      <span class="tampon anime" style="--d:1.3s">Poulet rôti à la broche</span>
+      <div class="bas">
+        <a class="btn rv" style="--i:6" href="#carte">Voir la carte <span aria-hidden="true">↓</span></a>
+        <div class="broche" aria-hidden="true">
+          <svg viewBox="0 0 200 200" id="anneau"><defs><path id="cercle" d="M100,100 m-80,0 a80,80 0 1,1 160,0 a80,80 0 1,1 -160,0"/></defs><text><textPath href="#cercle" textLength="500" lengthAdjust="spacing">Commandez · Retirez chaud · Sans attendre · </textPath></text></svg>
+          <span class="sym"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <header class="hero conteneur vitrine" data-ligne="d">
+    <div class="hero-intro">
+      <figure class="polaroid rv">
+        <div class="cadre"><img class="photo" src="img/photos-gj/louche.jpg" alt="On arrose les poulets de leur jus, à la louche, sur la broche"></div>
+        <figcaption>dimanche, 11h</figcaption>
+      </figure>
+      <div class="hero-bas">
+        <p class="rv accroche-forte" style="--i:1"><strong>Il tourne depuis 7h. Il t'attend à midi.</strong>Le poulet du dimanche, sans la queue du marché.</p>
+        <ul class="puces rv" style="--i:2" id="puces"></ul>
+      </div>
+    </div>
+  </header>
+
+  <figure class="grande-photo rv vitrine" id="grande-photo" data-ligne="g">
+    <img src="img/photos/broche-noir.jpg" alt="Poulets à la broche au-dessus des flammes, dans le noir">
+    <span class="tampon anime" style="--d:.5s">Zéro queue</span>
+    <figcaption>La broche, tous les dimanches</figcaption>
+  </figure>
+
+  <section class="origine vitrine" id="origine" data-ligne="d">
+    <div class="conteneur grille">
+      <div>
+        <span class="script rv">D'où vient notre poulet</span>
+        <h2 class="titre rv" style="--i:1">Maison Évrard</h2>
+        <p class="rv accroche-forte" style="--i:2"><strong>Un vrai poulet, ça se voit.</strong></p>
+        <p class="rv" style="--i:3">Plein air, Label Rouge, 81 jours minimum. Il arrive le samedi, il tourne le dimanche. Point.</p>
+        <div class="chiffres rv" style="--i:4">
+          <div class="chiffre"><b data-compte="81">81</b><span>jours d'élevage minimum</span></div>
+          <div class="chiffre"><b data-compte="100">100</b><span>% plein air, chaque jour</span></div>
+          <div class="chiffre"><b data-compte="1.5" data-dec="1">1,5</b><span>kg minimum avant cuisson</span></div>
+        </div>
+      </div>
+      <div class="duo rv" id="duo">
+        <figure class="a"><img class="photo" src="img/photos/plein-air-2.jpg" alt="Poules fermières en plein air devant la ferme"></figure>
+        <figure class="b"><img class="photo" src="img/photos-gj/rotisseur.jpg" alt="Le rôtisseur devant la broche" style="object-position:50% 30%"></figure>
+        <span class="sym" aria-hidden="true"></span>
+        <span class="tampon anime tampon-duo" style="--d:.6s">Label Rouge</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="la-carte conteneur vitrine" id="carte" data-ligne="g">
+    <div class="carte-tete">
+      <div><span class="script rv">Le dimanche à emporter</span><h2 class="titre rv" style="--i:1">La carte<span class="tampon anime" style="--d:.5s">Fait maison</span></h2></div>
+      <p class="rv" style="--i:2">Tu choisis, tu paies, tu passes. Il est chaud, il est prêt, il est à toi.</p>
+    </div>
+    <div class="ferme" id="ferme" hidden></div>
+    <div id="carte-contenu"></div>
+  </section>
+
+  <!-- ================= COMMANDE (créneau, coordonnées, paiement) ================= -->
+  <main class="commande" id="commande" hidden>
+    <section id="etape-creneau" hidden>
+      <div class="etapes" aria-hidden="true"><span class="fait"></span><span class="fait"></span><span></span></div>
+      <span class="script">Étape 2 sur 3</span>
+      <h2>À quelle heure tu passes ?</h2>
+      <p class="doux" id="creneau-date"></p>
+      <div class="creneaux" id="creneaux"></div>
+    </section>
+
+    <section id="etape-paiement" hidden>
+      <div class="etapes" aria-hidden="true"><span class="fait"></span><span class="fait"></span><span class="fait"></span></div>
+      <span class="script">Étape 3 sur 3</span>
+      <h2>Ta commande</h2>
+      <div class="carte recap" id="recap"></div>
+
+      <form id="form-client" novalidate onsubmit="return false">
+        <label for="nom">Nom pour la commande</label>
+        <input type="text" id="nom" autocomplete="name" placeholder="On t'appellera par ce nom au comptoir">
+        <label for="email">E-mail pour le reçu</label>
+        <input type="email" id="email" autocomplete="email" placeholder="Tu y recevras ton reçu et ton numéro">
+        <label for="telephone">Téléphone <span class="doux">(facultatif)</span></label>
+        <input type="tel" id="telephone" autocomplete="tel" placeholder="Seulement en cas d'imprévu">
+      </form>
+
+      <label class="case" style="margin-top:18px"><input type="checkbox" id="cgv"> <span>J'accepte les <a href="legal.html#cgv" target="_blank">conditions de vente</a>. Commande ferme et non remboursable.</span></label>
+
+      <p class="erreur" id="erreur" hidden></p>
+
+      <div class="paiements">
+        <div id="bloc-en-ligne">
+          <button class="btn-pay apple" data-mode="apple_pay" aria-label="Payer avec Apple Pay">Apple Pay</button>
+          <button class="btn-pay google" data-mode="google_pay" aria-label="Payer avec Google Pay">Google Pay</button>
+          <button class="btn-pay carte-bancaire" data-mode="carte">Payer par carte bancaire</button>
+          <p class="doux centre">Paiement sécurisé par Stripe. Apple Pay ne s'affiche que sur iPhone, iPad et Mac (Safari) ; Google Pay sur Android et Chrome.</p>
+        </div>
+        <div id="bloc-sur-place">
+          <div class="separateur"><span>ou</span></div>
+          <button class="btn secondaire large" data-mode="sur_place" id="btn-sur-place">Réserver et payer sur place</button>
+          <p class="doux centre" id="note-sur-place"></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="etape-confirmation" class="confirmation" hidden>
+      <div class="coche" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+      <h2 id="conf-titre"></h2>
+      <p>Ton numéro de commande</p>
+      <div class="numero" id="conf-numero"></div>
+      <div class="carte recap" id="conf-details"></div>
+      <p class="doux" id="conf-texte"></p>
+      <button class="btn secondaire large" style="margin-top:16px" onclick="location.reload()">Passer une autre commande</button>
+    </section>
+  </main>
+
+  <footer class="pied">
+    <div class="conteneur">
+      <span class="sym" aria-hidden="true"></span>
+      <div>
+        <span class="script">À dimanche</span>
+        <p id="pied-adresse"></p>
+        <p class="liens"><a href="legal.html#mentions">Mentions légales</a> · <a href="legal.html#cgv">CGV</a> · <a href="legal.html#confidentialite">Confidentialité</a> · <a href="legal.html#allergenes">Allergènes</a></p>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<!-- Barre du panier -->
+<div class="barre" id="barre">
+  <button class="retour" id="btn-retour" aria-label="Étape précédente" hidden>←</button>
+  <span class="t" id="barre-t">0 article<b>0,00 €</b></span>
+  <button class="btn" id="btn-suivant" type="button" disabled>Continuer</button>
+</div>
+
+<!-- Feuille de paiement simulée (en production : Stripe) -->
+<div class="voile" id="feuille" hidden>
+  <div class="feuille" role="dialog" aria-modal="true" aria-labelledby="feuille-titre">
+    <p class="doux">PROTOTYPE : paiement simulé, rien n'est débité</p>
+    <h2 id="feuille-titre" style="margin-top:8px"></h2>
+    <p id="feuille-montant" class="compteur"></p>
+    <p class="doux" id="feuille-detail"></p>
+    <button class="btn large" id="feuille-ok" style="margin-top:14px">Confirmer le paiement</button>
+    <button class="btn secondaire large" id="feuille-annuler" style="margin-top:8px">Annuler</button>
+  </div>
+</div>
+
+<script src="config.js"></script>
+<script src="logique.js"></script>
+<script>
+(() => {
+  const R = Rotisserie;
+  const $ = (id) => document.getElementById(id);
+  const reduit = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const r = CONFIG.restaurant;
+  const tel = r.telephone.replace(/\s/g, "");
+  const h = (heure) => heure.replace(":", "h");
+  const nombre = (n) => String(n).replace(".", ",");
+  const court = (n) => (Number.isInteger(n) ? n : n.toFixed(2).replace(".", ",")) + " €";
+  const majuscule = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+  const MODES = { apple_pay: "Apple Pay", google_pay: "Google Pay", carte: "Carte bancaire", sur_place: "Sur place" };
+
+  const panier = {};          // id produit -> quantité
+  let creneauChoisi = null;
+  let etape = 0;              // 0 = carte, 1 = créneau, 2 = paiement
+  const ETAPES = [null, "etape-creneau", "etape-paiement"];
+  const lignesPanier = () => Object.entries(panier).filter(([, q]) => q > 0).map(([id, qte]) => ({ id, qte }));
+
+  // ---------- Infos du restaurant ----------
+  $("pied-adresse").innerHTML = `${r.adresse} · <a href="tel:${tel}">${r.telephone}</a>`;
+  $("bloc-en-ligne").hidden = !CONFIG.paiement.enLigne;
+  $("bloc-sur-place").hidden = !CONFIG.paiement.surPlace;
+  $("bloc-sur-place").querySelector(".separateur").hidden = !CONFIG.paiement.enLigne;
+
+  // ---------- État du dimanche (date, retrait, limite, stock, fermeture) ----------
+  function afficherEtat() {
+    const e = R.etat();
+    const date = majuscule(R.formatDate(e.dimanche));
+    const stockBas = e.ouvert && e.restants > 0 && e.restants <= CONFIG.seuilAffichageStock;
+    const limite = R.formatLimite(e.limite).replace(/^(\S+) \d+ \S+ à /, "$1 ");
+    $("puces").innerHTML =
+      `<li>${date}</li><li>Retrait ${h(CONFIG.creneaux[0])} – ${h(CONFIG.creneaux.at(-1))}</li>` +
+      (e.ouvert ? `<li>Commandes jusqu'à ${limite}</li>` : "") +
+      (stockBas ? `<li class="chaud">Plus que ${nombre(e.restants)} poulet${e.restants > 1 ? "s" : ""}</li>` : "");
+    const messages = {
+      limite: `Les commandes en ligne pour ${date.toLowerCase()} sont closes. Il reste peut-être des poulets sur place : appelle-nous au ${r.telephone}.`,
+      complet: `C'est complet pour ${date.toLowerCase()} : tous les poulets sont réservés. Les commandes pour le dimanche suivant ouvrent lundi.`,
+      creneaux: `Tous les créneaux de retrait sont complets pour ${date.toLowerCase()}.`,
+    };
+    $("ferme").hidden = e.ouvert;
+    $("ferme").textContent = messages[e.raison] || "";
+  }
+
+  // ---------- La carte (construite depuis config.js) ----------
+  const allergenes = (p) => !p.allergenes ? "Allergènes : à confirmer" : p.allergenes.length
+    ? "Allergènes : " + p.allergenes.map((a) => CONFIG.allergenes[a]).join(", ")
+    : "Allergènes : aucun des 14 majeurs";
+
+  // L'assiette Grand Jean : porcelaine blanche, aile avec un filet bleu interrompu par le logo.
+  function assiette(i) {
+    return `<svg viewBox="0 0 200 200" aria-hidden="true">
+      <defs>
+        <radialGradient id="email${i}" cx="36%" cy="30%" r="78%"><stop offset="0" stop-color="#ffffff"/><stop offset=".72" stop-color="#f3f5f5"/><stop offset="1" stop-color="#dfe4e6"/></radialGradient>
+        <radialGradient id="creux${i}" cx="50%" cy="46%" r="52%"><stop offset=".72" stop-color="#122C4F" stop-opacity="0"/><stop offset="1" stop-color="#122C4F" stop-opacity=".26"/></radialGradient>
+      </defs>
+      <circle cx="100" cy="100" r="98" fill="url(#email${i})"/>
+      <circle cx="100" cy="100" r="99" fill="none" stroke="rgba(18,44,79,.10)" stroke-width="1"/>
+      <circle cx="100" cy="100" r="73.5" fill="none" stroke="#ffffff" stroke-width="2.2"/>
+      <circle cx="100" cy="100" r="71" fill="#eef1f2" stroke="rgba(18,44,79,.12)" stroke-width=".8"/>
+      <circle cx="100" cy="100" r="66" fill="url(#creux${i})"/>
+      <circle cx="100" cy="100" r="86" fill="none" stroke="#122C4F" stroke-width="1.15" stroke-dasharray="476 64.4" transform="rotate(-30 100 100)"/>
+    </svg>`;
+  }
+
+  // Boutons de taille ; le premier choix est actif au départ.
+  const choixHTML = (p) => p.choix
+    ? `<div class="choix" role="group" aria-label="${p.nom} : ton choix">${p.choix.map((c, i) => `<button data-choix="${c.id}" aria-pressed="${i === 0}">${c.nom}<i></i></button>`).join("")}</div>` : "";
+  const attrs = (p) => `data-id="${p.id}"${p.choix ? ` data-actif="${p.choix[0].id}"` : ""}`;
+  const idActif = (el) => el.dataset.id + (el.dataset.actif ? ":" + el.dataset.actif : "");
+
+  function construireCarte() {
+    const pieces = CONFIG.carte.flatMap((c) => c.produits);
+    $("carte-contenu").innerHTML =
+      `<div class="pieces">` +
+      pieces.map((p, i) => {
+        const [x, y, w] = p.placement || [28, 28, 144];
+        return `
+        <article class="piece rv" style="--i:${i}" ${attrs(p)}>
+          <div class="assiette-zone">
+            <div class="assiette">${assiette(i)}${p.plat ? `<img class="plat-detoure" src="${p.plat}" alt="" style="left:${x / 2}%;top:${y / 2}%;width:${w / 2}%">` : ""}<span class="typo assiette-logo" aria-hidden="true"></span></div>
+            <span class="prix-rond">${court(p.prix)}</span>
+          </div>
+          <div><h3 class="nom">${p.nom}</h3><p>${p.description}</p><p class="allerg">${allergenes(p)}</p>${choixHTML(p)}<div class="actions"></div></div>
+        </article>`;
+      }).join("") + `</div>`;
+  }
+
+  // Boutons « Je le prends » / compteur, avec les limites de stock.
+  function majCarte(idAnime) {
+    const e = R.etat();
+    const pouletsPanier = R.pouletsDuPanier(lignesPanier());
+    document.querySelectorAll("[data-id]").forEach((el) => {
+      const p = R.produit(idActif(el)), q = panier[p.id] || 0;
+      el.querySelector(".prix-rond").textContent = court(p.prix);
+      el.querySelectorAll("[data-choix]").forEach((b) => {
+        const n = panier[`${el.dataset.id}:${b.dataset.choix}`] || 0;
+        b.setAttribute("aria-pressed", b.dataset.choix === el.dataset.actif);
+        b.querySelector("i").textContent = n ? ` · ${n}` : "";
+      });
+      const plusImpossible = !e.ouvert || (p.poulets && pouletsPanier + p.poulets > e.restants);
+      const zone = el.querySelector(".actions"), mode = (q > 0 ? "q " : "a ") + p.id;
+      if (zone.dataset.mode !== mode) {
+        zone.dataset.mode = mode;
+        zone.innerHTML = q > 0
+          ? `<div class="qte"><button data-d="-1" aria-label="Retirer ${p.nom}">−</button><span class="q" aria-live="polite"></span><button data-d="1" class="plus" aria-label="Ajouter ${p.nom}">+</button></div>`
+          : `<button class="ajouter" data-d="1">Je le prends</button>`;
+      }
+      if (q > 0) {
+        const s = zone.querySelector(".q"); s.textContent = q;
+        if (idAnime === p.id && !reduit) { s.classList.remove("bump"); void s.offsetWidth; s.classList.add("bump"); }
+        zone.querySelector(".plus").disabled = plusImpossible;
+      } else {
+        zone.querySelector(".ajouter").disabled = plusImpossible;
+      }
+    });
+  }
+
+  $("carte-contenu").addEventListener("click", (ev) => {
+    const choix = ev.target.closest("[data-choix]");
+    if (choix) { choix.closest("[data-id]").dataset.actif = choix.dataset.choix; return majCarte(); }
+    const b = ev.target.closest("[data-d]"); if (!b || b.disabled) return;
+    const id = idActif(b.closest("[data-id]")), d = +b.dataset.d;
+    panier[id] = Math.max(0, (panier[id] || 0) + d);
+    majCarte(id); majBarre(true);
+    if (d > 0 && !reduit) {
+      const rect = b.getBoundingClientRect(), s = document.createElement("span");
+      s.className = "plus1"; s.textContent = "+1"; s.style.left = (rect.left + rect.width / 2 - 10) + "px"; s.style.top = (rect.top - 8) + "px";
+      document.body.appendChild(s); setTimeout(() => s.remove(), 800);
+    }
+  });
+
+  // ---------- Créneaux ----------
+  function afficherCreneaux() {
+    const e = R.etat();
+    $("creneau-date").textContent = `Retrait ${R.formatDate(e.dimanche)}, au ${r.adresse}.`;
+    $("creneaux").innerHTML = e.creneaux.map((c) => `
+      <button data-heure="${c.heure}" aria-pressed="${c.heure === creneauChoisi}" ${c.places <= 0 ? "disabled" : ""}>
+        ${h(c.heure)}<small>${c.places <= 0 ? "complet" : c.places <= 2 ? `${c.places} place${c.places > 1 ? "s" : ""}` : "disponible"}</small>
+      </button>`).join("");
+  }
+  $("creneaux").addEventListener("click", (ev) => {
+    const b = ev.target.closest("[data-heure]"); if (!b || b.disabled) return;
+    creneauChoisi = b.dataset.heure;
+    $("creneaux").querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", x === b));
+    majBarre();
+  });
+
+  // ---------- Coordonnées et paiement ----------
+  const client = () => ({ nom: $("nom").value.trim(), email: $("email").value.trim(), telephone: $("telephone").value.trim() });
+  function verifier() {
+    const c = client();
+    if (c.nom.length < 2) return "Indique un nom pour la commande.";
+    if (!/^\S+@\S+\.\S+$/.test(c.email)) return "Indique un e-mail valide pour recevoir ton reçu.";
+    if (!$("cgv").checked) return "Il faut accepter les conditions de vente.";
+    return "";
+  }
+  function recapHTML(lignes, creneau, total) {
+    return lignes.map((l) => {
+      const p = R.produit(l.id);
+      return `<div class="ligne"><span>${l.qte} × ${p.nom}</span><span>${R.prix(p.prix * l.qte)}</span></div>`;
+    }).join("") +
+    `<div class="ligne total"><span>Total TTC</span><span>${R.prix(total)}</span></div>` +
+    `<p class="doux" style="margin-top:10px">Retrait ${R.formatDate(R.etat().dimanche)} à ${h(creneau)}<br>${r.nom} – ${r.adresse}</p>`;
+  }
+  function afficherRecap() {
+    $("recap").innerHTML = recapHTML(lignesPanier(), creneauChoisi, R.totalDuPanier(lignesPanier()));
+    const refus = R.refusSurPlace(lignesPanier());
+    const max = CONFIG.paiement.surPlaceMaxPouletsParCommande;
+    $("btn-sur-place").disabled = !!refus;
+    $("note-sur-place").textContent = refus || (max != null ? `Possible jusqu'à ${nombre(max)} poulet${max > 1 ? "s" : ""} par commande.` : "");
+  }
+
+  let modeEnCours = null;
+  function ouvrirFeuille() { $("feuille").hidden = false; requestAnimationFrame(() => requestAnimationFrame(() => $("feuille").classList.add("ouvert"))); }
+  function fermerFeuille(ensuite) {
+    $("feuille").classList.remove("ouvert");
+    setTimeout(() => { $("feuille").hidden = true; if (ensuite) ensuite(); }, reduit ? 0 : 380);
+  }
+  document.querySelectorAll("[data-mode]").forEach((b) => b.addEventListener("click", () => {
+    const msg = verifier();
+    if (msg) return erreur(msg);
+    $("erreur").hidden = true;
+    modeEnCours = b.dataset.mode;
+    if (modeEnCours === "sur_place") return valider();
+    // En production : Stripe ouvre ici la vraie feuille Apple Pay / Google Pay / carte.
+    $("feuille-titre").textContent = MODES[modeEnCours];
+    $("feuille-montant").textContent = R.prix(R.totalDuPanier(lignesPanier()));
+    $("feuille-detail").textContent = `${r.nom} – Rôtisserie du dimanche`;
+    ouvrirFeuille();
+  }));
+  $("feuille-annuler").onclick = () => fermerFeuille();
+  $("feuille").addEventListener("click", (ev) => { if (ev.target.id === "feuille") fermerFeuille(); });
+  $("feuille-ok").onclick = () => fermerFeuille(valider);
+
+  function erreur(msg) {
+    $("erreur").textContent = msg; $("erreur").hidden = false;
+    $("erreur").scrollIntoView({ behavior: reduit ? "auto" : "smooth", block: "center" });
+  }
+
+  function valider() {
+    try {
+      const cmd = R.creerCommande({ lignes: lignesPanier(), creneau: creneauChoisi, client: client(), modePaiement: modeEnCours });
+      ETAPES.forEach((id) => id && ($(id).hidden = true));
+      $("barre").classList.remove("visible");
+      $("etape-confirmation").hidden = false;
+      $("conf-numero").textContent = cmd.numero;
+      $("conf-details").innerHTML = recapHTML(cmd.lignes, cmd.creneau, cmd.total) +
+        `<p class="doux">${cmd.paiement === "paye" ? `Payé par ${MODES[cmd.modePaiement]}` : `À régler sur place : ${R.prix(cmd.total)}`}</p>`;
+      $("conf-titre").textContent = cmd.paiement === "paye" ? "C'est payé, il t'attend." : "C'est réservé, il t'attend.";
+      $("conf-texte").textContent = `Un e-mail ${cmd.paiement === "paye" ? "avec ton reçu" : "de confirmation"} part à ${cmd.client.email}. ` +
+        `Au comptoir, donne simplement ton nom ou ton numéro.`;
+      window.scrollTo({ top: 0, behavior: "auto" });
+    } catch (err) { erreur(err.message); }
+  }
+
+  // ---------- Barre du panier et navigation entre étapes ----------
+  function majBarre(anime) {
+    const lignes = lignesPanier();
+    const n = lignes.reduce((t, l) => t + l.qte, 0);
+    $("barre-t").innerHTML = `${n ? `${n} article${n > 1 ? "s" : ""}` : "Panier vide"}<b>${R.prix(R.totalDuPanier(lignes))}</b>`;
+    if (anime && !reduit) $("barre-t").querySelector("b").classList.add("bump");
+    $("btn-retour").hidden = etape === 0;
+    $("btn-suivant").hidden = etape === 2;     // à la dernière étape, on paie avec les boutons de paiement
+    $("btn-suivant").disabled = !(etape === 0 ? R.etat().ouvert && lignes.length > 0 : !!creneauChoisi);
+    $("barre").classList.toggle("visible", etape > 0 || n > 0);
+  }
+
+  function allerA(n) {
+    const avant = etape;
+    etape = n;
+    document.body.classList.toggle("compact", n > 0);
+    $("commande").hidden = n === 0;
+    ETAPES.forEach((id, i) => {
+      if (!id) return;
+      const s = $(id); s.hidden = i !== n; s.classList.remove("entree");
+      if (i === n && n !== avant) { void s.offsetWidth; s.classList.add("entree"); }
+    });
+    if (n === 0) { afficherEtat(); majCarte(); requestAnimationFrame(tracerLigne); }
+    if (n === 1) afficherCreneaux();
+    if (n === 2) afficherRecap();
+    $("erreur").hidden = true;
+    majBarre();
+    if (n > 0) window.scrollTo({ top: 0, behavior: "auto" });
+  }
+  $("btn-retour").onclick = () => allerA(etape - 1);
+  $("btn-suivant").onclick = () => allerA(etape + 1);
+  // Depuis une étape de commande, le logo et les liens ramènent à la carte.
+  $("nav-logo").addEventListener("click", (ev) => { ev.preventDefault(); if (etape > 0) allerA(0); window.scrollTo({ top: 0 }); });
+  document.querySelectorAll("[data-vitrine]").forEach((a) => a.addEventListener("click", () => { if (etape > 0) allerA(0); }));
+
+  // ---------- Animations : apparitions, stickers, film, compteurs ----------
+  const io = new IntersectionObserver((es) => es.forEach((en) => {
+    if (!en.isIntersecting) return;
+    en.target.classList.add("vu"); io.unobserve(en.target);
+    en.target.querySelectorAll("[data-compte]").forEach(compter);
+  }), { threshold: 0.15, rootMargin: "0px 0px -6% 0px" });
+
+  function compter(el) {
+    const fin = parseFloat(el.dataset.compte), dec = +(el.dataset.dec || 0);
+    if (reduit) return;
+    const t0 = performance.now(), duree = 1200;
+    const pas = (t) => { const k = Math.min(1, (t - t0) / duree), v = fin * (1 - Math.pow(1 - k, 3)); el.textContent = v.toFixed(dec).replace(".", ","); if (k < 1) requestAnimationFrame(pas); };
+    requestAnimationFrame(pas);
+  }
+
+  // La carte est construite avant les stickers, pour que le sticker « Nouveau » s'anime aussi.
+  construireCarte();
+
+  // Stickers qui se collent en se déroulant.
+  const tampons = [...document.querySelectorAll(".tampon")];
+  tampons.forEach((t) => {
+    const txt = t.textContent.trim();
+    t.innerHTML = `<span class="vh">${txt}</span><span class="tampon-face sizer" aria-hidden="true">${txt}</span>` +
+      `<span class="sk-container" aria-hidden="true"><span class="sk-wrapper"><span class="sk-clip">` +
+      `<span class="sk-front"><span class="tampon-face">${txt}</span></span><span class="sk-back"></span>` +
+      `</span></span></span>`;
+  });
+  function mesurer() {
+    tampons.forEach((t) => {
+      const s = t.querySelector(".sizer"), w = s.offsetWidth, hh = s.offsetHeight, D = Math.hypot(w, hh);
+      if (!w) return;
+      const c = t.querySelector(".sk-container");
+      t.style.setProperty("--w", w + "px"); t.style.setProperty("--h", hh + "px"); t.style.setProperty("--D", D + "px");
+      t.style.setProperty("--ox", (D - w) / 2 + "px"); t.style.setProperty("--oy", (D - hh) / 2 + "px");
+      Object.assign(c.style, { width: D + "px", height: D + "px", left: -(D - w) / 2 + "px", top: -(D - hh) / 2 + "px" });
+    });
+  }
+
+  // Le film de Grand Jean, en boucle et sans son.
+  const film = $("film");
+  if (reduit) { film.removeAttribute("autoplay"); film.pause(); }
+  else { const pl = film.play(); if (pl) pl.catch(() => {}); }
+
+  // ---------- Ligne directrice, parallaxe, broche qui tourne, navigation ----------
+  const page = $("page"), svg = $("ligne"), chemin = $("ligne-path");
+  const anneau = $("anneau"), photo = document.querySelector("#grande-photo img"), nav = $("nav");
+  let longueur = 0;
+  function tracerLigne() {
+    if (etape > 0) return;
+    const hp = page.offsetHeight, w = page.offsetWidth;
+    svg.setAttribute("height", hp); svg.setAttribute("viewBox", `0 0 ${w} ${hp}`);
+    // La ligne longe la marge de chaque section et ne traverse qu'entre deux sections.
+    const marge = Math.max(9, (w - 1120) / 4 + 9);
+    const pts = [];
+    page.querySelectorAll("[data-ligne]").forEach((el) => {
+      const x = el.dataset.ligne === "g" ? marge : w - marge;
+      const haut = el.offsetTop, bas = haut + el.offsetHeight, m = Math.min(60, el.offsetHeight * .1);
+      pts.push([x, haut + m], [x, bas - m]);
+    });
+    if (!pts.length) return;
+    let d = `M ${pts[0][0]} ${pts[0][1]}`;
+    for (let i = 1; i < pts.length; i++) {
+      const [x0, y0] = pts[i - 1], [x1, y1] = pts[i], my = (y0 + y1) / 2;
+      d += ` C ${x0} ${my}, ${x1} ${my}, ${x1} ${y1}`;
+    }
+    chemin.setAttribute("d", d);
+    longueur = chemin.getTotalLength();
+    chemin.style.strokeDasharray = longueur;
+    peindre();
+  }
+  let angle = 0, elan = 0, dernierY = scrollY, tPrec = performance.now(), attente = false;
+  function peindre() {
+    attente = false;
+    const y = scrollY, vh = innerHeight, hp = page.offsetHeight;
+    nav.classList.toggle("ombre", y > 120);
+    if (etape > 0) return;
+    chemin.style.strokeDashoffset = reduit ? 0 : longueur * (1 - Math.min(1, Math.max(0, (y + vh * .65) / hp)));
+    if (!reduit) {
+      const rect = photo.parentElement.getBoundingClientRect();
+      photo.style.transform = `translate3d(0, ${(rect.top + rect.height / 2 - vh / 2) / vh * -60}px, 0)`;
+    }
+  }
+  addEventListener("scroll", () => {
+    elan += Math.abs(scrollY - dernierY) * .5; dernierY = scrollY;
+    if (!attente) { attente = true; requestAnimationFrame(peindre); }
+  }, { passive: true });
+  function tourne(t) {
+    const dt = Math.min(64, t - tPrec); tPrec = t;
+    if (!reduit && etape === 0) { angle += dt * .018 + elan * .1; elan *= .9; anneau.style.transform = `rotate(${angle % 360}deg)`; }
+    requestAnimationFrame(tourne);
+  }
+
+  // ---------- Démarrage ----------
+  allerA(0);
+  mesurer();
+  addEventListener("resize", () => { mesurer(); tracerLigne(); });
+  addEventListener("load", tracerLigne);
+  document.fonts && document.fonts.ready.then(() => { mesurer(); tracerLigne(); });
+  if (reduit) tampons.forEach((t) => t.classList.add("vu"));
+  requestAnimationFrame(() => requestAnimationFrame(() => document.querySelector(".ouverture .tampon").classList.add("vu")));
+  document.querySelectorAll(".rv").forEach((el) => io.observe(el));
+  document.querySelectorAll(".tampon.anime").forEach((el) => { if (!el.closest(".ouverture")) io.observe(el); });
+  requestAnimationFrame(tourne);
+})();
+</script>
+</body>
+</html>

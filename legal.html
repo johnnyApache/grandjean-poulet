@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Informations légales – Rôtisserie Grand Jean</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Krona+One&family=Sofia+Sans+Condensed:wght@300;400;600;700&family=Sofia+Sans+Extra+Condensed:wght@300;600;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    table { width: 100%; border-collapse: collapse; font-size: .85rem; background: var(--surface); }
+    th, td { border: 1px solid var(--bordure); padding: 6px; text-align: left; }
+    .a-completer { background: rgba(207, 84, 27, .18); padding: 0 4px; }
+  </style>
+</head>
+<body>
+<main>
+  <p><a href="index.html">← Retour à la commande</a></p>
+  <p class="doux">BROUILLON : les passages surlignés sont à compléter. Faites relire les CGV par votre comptable ou un juriste avant la mise en ligne.</p>
+
+  <h1 id="mentions">Mentions légales</h1>
+  <p>Éditeur du site : Grand Jean, SAS au capital de 1 000 €, immatriculée au RCS de Lille, SIRET 103 615 209 00014, siège social 10 rue du Pont Neuf, 59800 Lille. N° TVA intracommunautaire : FR21103615209. Tél. : 09 64 04 07 16. E-mail : h.grandjean.lille@gmail.com.</p>
+  <p>Directeur de la publication : Thomas <span class="a-completer">nom de famille</span>, gérant.</p>
+  <p>Hébergeur : <span class="a-completer">nom, adresse et téléphone de l'hébergeur (choisi au moment de la mise en ligne, ex. Vercel)</span>.</p>
+
+  <h1 id="cgv">Conditions générales de vente</h1>
+  <h2>1. Objet</h2>
+  <p>Les présentes conditions encadrent les commandes passées sur ce site pour un retrait au restaurant le dimanche (« click & collect »). Il n'y a pas de livraison.</p>
+  <h2>2. Commande</h2>
+  <p>Les commandes sont ouvertes dans la limite du stock disponible et jusqu'à l'heure limite affichée sur le site. Le client indique un nom pour la commande et une adresse e-mail, à laquelle sont envoyés la confirmation et le reçu. La commande est ferme dès sa validation.</p>
+  <h2>3. Prix et paiement</h2>
+  <p>Les prix sont indiqués en euros TTC. Le client peut payer :</p>
+  <ul>
+    <li>en ligne, par Apple Pay, Google Pay ou carte bancaire, via le prestataire sécurisé Stripe ;</li>
+    <li>ou sur place, au moment du retrait. La commande est alors réservée sans prépaiement.</li>
+  </ul>
+  <p>Le paiement sur place est limité à <span class="a-completer">1 poulet</span> par commande. Au-delà, le paiement en ligne est demandé. Le restaurant peut aussi limiter le nombre de réservations payables sur place par dimanche.</p>
+  <h2>4. Retrait</h2>
+  <p>La commande est à retirer au restaurant sur le créneau choisi, en donnant son nom ou son numéro de commande. Une commande non retirée <span class="a-completer">à la fin du dernier créneau</span> est considérée comme abandonnée : elle n'est pas remboursée et le produit peut être remis en vente.</p>
+  <h2>5. Annulation</h2>
+  <p>S'agissant de denrées périssables préparées pour une date précise, le droit de rétractation ne s'applique pas (art. L221-28, 4° du Code de la consommation). <strong>Toute commande validée est ferme et non remboursable</strong>, y compris en cas de non-retrait.</p>
+  <p>En cas d'impossibilité de fournir la commande (incident, rupture, fermeture exceptionnelle), le client est prévenu et intégralement remboursé.</p>
+  <h2>6. Réclamations</h2>
+  <p>Contactez-nous au 09 64 04 07 16 ou à h.grandjean.lille@gmail.com. Médiateur de la consommation : <span class="a-completer">nom et coordonnées du médiateur auquel le restaurant adhère</span>.</p>
+
+  <h1 id="confidentialite">Politique de confidentialité</h1>
+  <p>Données collectées : nom, e-mail, téléphone (facultatif), contenu de la commande. Elles servent uniquement à traiter la commande, à envoyer la confirmation et le reçu, et à vous joindre en cas d'imprévu.</p>
+  <p>Elles ne sont ni revendues ni utilisées pour de la publicité sans votre accord. Durée de conservation : <span class="a-completer">3 ans pour les données client ; 10 ans pour les pièces comptables</span>.</p>
+  <p>Paiement : les données bancaires sont traitées exclusivement par Stripe et ne transitent jamais par nos serveurs.</p>
+  <p>Vous pouvez accéder à vos données, les rectifier ou demander leur suppression en écrivant à h.grandjean.lille@gmail.com. Vous pouvez aussi saisir la CNIL.</p>
+
+  <h1 id="allergenes">Allergènes</h1>
+  <p>Liste des 14 allergènes majeurs présents dans nos produits. Nos cuisines manipulent l'ensemble de ces allergènes : des traces sont possibles.</p>
+  <div style="overflow-x:auto"><table id="table-allergenes"></table></div>
+</main>
+<script src="config.js"></script>
+<script>
+  const prods = CONFIG.carte.flatMap((c) => c.produits);
+  const cles = Object.keys(CONFIG.allergenes);
+  document.getElementById("table-allergenes").innerHTML =
+    `<tr><th>Produit</th>${cles.map((k) => `<th>${CONFIG.allergenes[k]}</th>`).join("")}</tr>` +
+    prods.map((p) => !p.allergenes ? `<tr><td>${p.nom}</td><td colspan="${cles.length}"><span class="a-completer">à confirmer</span></td></tr>` : `<tr><td>${p.nom}</td>${cles.map((k) => `<td>${p.allergenes.includes(k) ? "●" : ""}</td>`).join("")}</tr>`).join("");
+</script>
+</body>
+</html>

@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Comptoir – Retraits du dimanche</title>
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Krona+One&family=Sofia+Sans+Condensed:wght@300;400;600;700&family=Sofia+Sans+Extra+Condensed:wght@300;600;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    main { max-width: 900px; }
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+    .stats .carte { margin: 0; }
+    .stats .compteur { display: block; }
+    .recherche input { font-size: 1.2rem; padding: 16px; }
+    .creneau-titre { display: flex; justify-content: space-between; align-items: baseline; margin: 24px 0 8px; }
+    .creneau-titre h2 { margin: 0; }
+    .creneau-titre.en-cours h2::after { content: " · en cours"; font-weight: 400; color: var(--texte-doux); font-size: .9rem; }
+    .cmd { display: flex; gap: 12px; align-items: center; }
+    .cmd .infos { flex: 1; }
+    .cmd.recuperee { opacity: .45; }
+    .cmd .num { font-weight: 800; font-size: 1.1rem; }
+    .cmd .btn { width: auto; padding: 14px 16px; }
+    .pastille { display: inline-block; font-size: .75rem; padding: 2px 8px; border-radius: 99px; border: 1px solid var(--bordure); margin-left: 6px; }
+    .pastille.attention { border-color: var(--alerte); color: var(--alerte); font-weight: 700; }
+    .outils { display: flex; gap: 8px; flex-wrap: wrap; margin: 24px 0 12px; }
+    .outils .btn { width: auto; padding: 10px 14px; font-size: .9rem; }
+  </style>
+</head>
+<body>
+<main>
+  <p class="doux">Écran comptoir · à ouvrir sur la tablette ou le téléphone de la personne au retrait</p>
+  <h1 id="titre"></h1>
+
+  <div class="recherche">
+    <input type="text" id="recherche" placeholder="Nom ou numéro du client (ex. Martin, R-004)" autocomplete="off">
+  </div>
+
+  <div class="stats" style="margin-top:12px">
+    <div class="carte"><span class="compteur" id="s-poulets"></span><span class="doux">poulets réservés</span></div>
+    <div class="carte"><span class="compteur" id="s-restants"></span><span class="doux">encore en vente en ligne</span></div>
+    <div class="carte"><span class="compteur" id="s-recup"></span><span class="doux">commandes retirées</span></div>
+    <div class="carte"><span class="compteur" id="s-encaisser"></span><span class="doux">reste à encaisser sur place</span></div>
+  </div>
+
+  <label class="case" style="margin-top:14px"><input type="checkbox" id="masquer" checked> <span>Masquer les commandes déjà retirées</span></label>
+
+  <div id="liste"></div>
+
+  <div class="outils">
+    <button class="btn secondaire" id="demo">Ajouter 15 commandes de test</button>
+    <button class="btn secondaire" id="reset">Tout effacer (test)</button>
+  </div>
+  <p class="doux">Prototype : les commandes sont stockées dans ce navigateur uniquement. En production, l'écran sera protégé par un code et les commandes arriveront en temps réel.</p>
+</main>
+
+<script src="config.js"></script>
+<script src="logique.js"></script>
+<script>
+const R = Rotisserie;
+const $ = (id) => document.getElementById(id);
+const dimanche = R.dimancheCible();
+const dateCle = R.cleDate(dimanche);
+const nombre = (n) => String(n).replace(".", ",");
+$("titre").textContent = "Retraits du " + R.formatDate(dimanche);
+
+// Le créneau en cours : le dernier créneau commencé (seulement le jour J).
+function creneauEnCours() {
+  const now = new Date();
+  if (R.cleDate(now) !== dateCle) return null;
+  const hm = now.toTimeString().slice(0, 5);
+  return [...CONFIG.creneaux].reverse().find((c) => c <= hm) || null;
+}
+
+function afficher() {
+  const toutes = R.commandesDu(dateCle).filter((c) => c.statut !== "annulee");
+  const e = R.etat();
+
+  $("s-poulets").textContent = nombre(toutes.reduce((t, c) => t + c.poulets, 0));
+  $("s-restants").textContent = nombre(e.restants);
+  $("s-recup").textContent = `${toutes.filter((c) => c.statut === "recuperee").length} / ${toutes.length}`;
+  $("s-encaisser").textContent = R.prix(toutes.filter((c) => c.paiement === "a_regler").reduce((t, c) => t + c.total, 0));
+
+  const q = $("recherche").value.trim().toLowerCase();
+  const masquer = $("masquer").checked && !q; // en recherche, on montre tout
+  const enCours = creneauEnCours();
+
+  $("liste").innerHTML = CONFIG.creneaux.map((h) => {
+    let cmds = toutes.filter((c) => c.creneau === h);
+    if (masquer) cmds = cmds.filter((c) => c.statut !== "recuperee");
+    if (q) cmds = cmds.filter((c) => c.numero.toLowerCase().includes(q) || c.client.nom.toLowerCase().includes(q));
+    if (!cmds.length) return "";
+    return `<div class="creneau-titre ${h === enCours ? "en-cours" : ""}"><h2>${h.replace(":", "h")}</h2>
+      <span class="doux">${cmds.length} commande(s)</span></div>` +
+      cmds.map((c) => {
+        const aEncaisser = c.paiement === "a_regler";
+        return `<div class="carte cmd ${c.statut}">
+          <div class="infos">
+            <span class="num">${c.numero}</span> · <strong>${c.client.nom}</strong>
+            ${aEncaisser ? `<span class="pastille attention">À encaisser ${R.prix(c.total)}</span>`
+              : c.paiement === "encaisse" ? `<span class="pastille">Encaissé sur place</span>`
+              : `<span class="pastille">Payé en ligne</span>`}
+            <div>${c.lignes.map((l) => `${l.qte} × ${R.produit(l.id)?.nom || l.id}`).join(" · ")}</div>
+            ${c.client.telephone ? `<div class="doux">${c.client.telephone}</div>` : ""}
+          </div>
+          ${c.statut === "recuperee"
+            ? `<button class="btn secondaire" onclick="statut('${c.numero}','a_retirer')">Annuler</button>`
+            : `<button class="btn" onclick="statut('${c.numero}','recuperee')">${aEncaisser ? "Encaissé et remis" : "Remis ✓"}</button>`}
+        </div>`;
+      }).join("");
+  }).join("") || `<p class="doux" style="margin-top:20px">${q ? "Aucune commande trouvée." : "Aucune commande à retirer pour l'instant."}</p>`;
+}
+
+function statut(numero, s) {
+  R.changerStatut(dateCle, numero, s);
+  $("recherche").value = "";
+  afficher();
+  $("recherche").focus();
+}
+
+$("recherche").addEventListener("input", afficher);
+$("masquer").addEventListener("change", afficher);
+$("reset").onclick = () => { if (confirm("Effacer toutes les commandes de test ?")) { R.reinitialiser(); afficher(); } };
+$("demo").onclick = () => {
+  const noms = ["Martin", "Bernard", "Dubois", "Thomas", "Robert", "Petit", "Durand", "Leroy", "Moreau", "Simon", "Laurent", "Michel", "Garcia", "David", "Roux"];
+  const modes = ["apple_pay", "apple_pay", "carte", "google_pay", "sur_place"];
+  for (const nom of noms) {
+    const lignes = [
+      Math.random() < 0.7 ? { id: "poulet-entier:1500", qte: 1 + (Math.random() < 0.3 ? 1 : 0) } : { id: "demi-poulet", qte: 1 },
+      { id: Math.random() < 0.5 ? "pdt-jus:petite" : "carottes-roties:petite", qte: Math.random() < 0.6 ? 1 : 0 },
+    ];
+    const libres = R.etat().creneaux.filter((c) => c.places > 0);
+    if (!libres.length) break;
+    const creneau = libres[Math.floor(Math.random() * libres.length)].heure;
+    let mode = modes[Math.floor(Math.random() * modes.length)];
+    if (mode === "sur_place" && R.refusSurPlace(lignes)) mode = "apple_pay";
+    try {
+      R.creerCommande({ lignes, creneau, modePaiement: mode,
+        client: { nom, email: "test@exemple.fr", telephone: "" } });
+    } catch (e) { console.warn(e.message); }
+  }
+  afficher();
+};
+
+afficher();
+window.addEventListener("storage", afficher);
+setInterval(afficher, 15000);
+</script>
+</body>
+</html>
