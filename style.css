@@ -42,6 +42,7 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
 h1 { font-family: var(--f-titre); font-weight: 400; text-transform: uppercase; font-size: 1.3rem; line-height: 1.15; margin: 8px 0 6px; }
 h2 { font-family: var(--f-etroit); font-weight: 300; font-size: 2rem; line-height: 1.1; margin: 28px 0 10px; }
 h3 { font-family: var(--f-script); font-weight: 400; font-size: 1.7rem; line-height: 1.25; -webkit-text-stroke: .05em currentColor; color: var(--terracotta); margin: 30px 0 8px; }
+h3.nom { -webkit-text-stroke: 0; line-height: 1; } /* noms des plats : pas de feutre */
 p { margin: 6px 0; }
 main { max-width: 680px; margin: 0 auto; padding: 16px var(--gout-d) 48px var(--gout); }
 .doux { color: var(--doux); font-size: 1rem; }
