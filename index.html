@@ -9,7 +9,7 @@
   <script>document.documentElement.classList.add("js");</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Krona+One&family=Sofia+Sans+Condensed:wght@300;400;600;700&family=Sofia+Sans+Extra+Condensed:wght@300;600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nothing+You+Could+Do&family=Krona+One&family=Sofia+Sans+Condensed:wght@300;400;600;700&family=Sofia+Sans+Extra+Condensed:wght@300;600;700&display=swap">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -49,8 +49,12 @@
   <header class="hero conteneur vitrine" data-ligne="d">
     <div class="hero-intro">
       <figure class="polaroid rv">
-        <div class="cadre"><img class="photo" src="img/photos-gj/louche.jpg" alt="On arrose les poulets de leur jus, à la louche, sur la broche"></div>
-        <figcaption>dimanche, 11h</figcaption>
+        <div class="cadre"><img class="photo" src="img/shooting/logo-poulet.jpg" alt="Le logo Grand Jean version poulet sur un poulet rôti, une goutte de jus qui perle" style="object-position:50% 50%"></div>
+        <figcaption><span class="vh">dimanche, 11h</span><span class="feutre" aria-hidden="true">dimanche, 11h</span></figcaption>
+        <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="encre" x="-5%" y="-10%" width="110%" height="120%">
+          <feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="2" seed="7" result="tremble"/>
+          <feDisplacementMap in="SourceGraphic" in2="tremble" scale="2.6"/>
+        </filter></svg>
       </figure>
       <div class="hero-bas">
         <p class="rv accroche-forte" style="--i:1"><strong>Il tourne depuis 7h. Il t'attend à midi.</strong>Le poulet du dimanche, sans la queue du marché.</p>
@@ -60,7 +64,7 @@
   </header>
 
   <figure class="grande-photo rv vitrine" id="grande-photo" data-ligne="g">
-    <img src="img/photos/broche-noir.jpg" alt="Poulets à la broche au-dessus des flammes, dans le noir">
+    <img src="img/shooting/rouge-braise.jpg" alt="Poulets laqués à la broche devant les résistances rouges, arrosés de leur jus" style="object-position:50% 52%">
     <span class="tampon anime" style="--d:.5s">Zéro queue</span>
     <figcaption>La broche, tous les dimanches</figcaption>
   </figure>
@@ -68,21 +72,22 @@
   <section class="origine vitrine" id="origine" data-ligne="d">
     <div class="conteneur grille">
       <div>
-        <span class="script rv">D'où vient notre poulet</span>
-        <h2 class="titre rv" style="--i:1">Maison Évrard</h2>
-        <p class="rv accroche-forte" style="--i:2"><strong>Un vrai poulet, ça se voit.</strong></p>
-        <p class="rv" style="--i:3">Plein air, Label Rouge, 81 jours minimum. Il arrive le samedi, il tourne le dimanche. Point.</p>
+        <span class="script rv">Notre poulet est</span>
+        <h2 class="titre rv" style="--i:1"><span class="souligne">Label Rouge<svg viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path d="M3 7 C40 3 80 9 120 5 S180 3 197 5 C170 7 150 9 122 10.5"/></svg></span></h2>
+        <p class="rv accroche-forte" style="--i:2"><strong>Lui, il a pris son temps.</strong></p>
+        <p class="rv" style="--i:3">Un poulet standard est élevé en 38 jours environ. Le nôtre, au moins 81, en plein air et nourri surtout aux céréales. Après ça, il ne lui reste qu'à tourner.</p>
+        <!-- Critères Label Rouge « poulet fermier élevé en plein air », à confirmer avec l'étiquette du fournisseur. -->
         <div class="chiffres rv" style="--i:4">
           <div class="chiffre"><b data-compte="81">81</b><span>jours d'élevage minimum</span></div>
-          <div class="chiffre"><b data-compte="100">100</b><span>% plein air, chaque jour</span></div>
-          <div class="chiffre"><b data-compte="1.5" data-dec="1">1,5</b><span>kg minimum avant cuisson</span></div>
+          <div class="chiffre"><b data-compte="75" data-suffixe=" %">75</b><span>de céréales minimum dans ses repas</span></div>
+          <div class="chiffre"><b data-compte="2" data-suffixe=" fois">2</b><span>plus de temps qu'un poulet standard</span></div>
         </div>
       </div>
       <div class="duo rv" id="duo">
         <figure class="a"><img class="photo" src="img/photos/plein-air-2.jpg" alt="Poules fermières en plein air devant la ferme"></figure>
-        <figure class="b"><img class="photo" src="img/photos-gj/rotisseur.jpg" alt="Le rôtisseur devant la broche" style="object-position:50% 30%"></figure>
+        <figure class="b"><img class="photo" src="img/shooting/geste.jpg" alt="Un membre de l'équipe Grand Jean penché devant la rôtissoire" style="object-position:50% 25%"></figure>
         <span class="sym" aria-hidden="true"></span>
-        <span class="tampon anime tampon-duo" style="--d:.6s">Label Rouge</span>
+        <span class="tampon anime tampon-duo" style="--d:.6s">Plein air</span>
       </div>
     </div>
   </section>
